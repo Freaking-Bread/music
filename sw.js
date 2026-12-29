@@ -1,19 +1,12 @@
 // ShopenBach — офлайн-режим. Всё приложение лежит в кэше; при сети берём свежую версию.
-const VERSION = 'shopenbach-v1';
+const VERSION = 'shopenbach-v3';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/style.css',
   'fonts/fonts.css',
-  'fonts/inter-normal-latin.woff2',
-  'fonts/inter-normal-latin-ext.woff2',
-  'fonts/inter-normal-cyrillic.woff2',
-  'fonts/inter-normal-cyrillic-ext.woff2',
-  'fonts/instrument-serif-normal-latin.woff2',
-  'fonts/instrument-serif-normal-latin-ext.woff2',
-  'fonts/instrument-serif-italic-latin.woff2',
-  'fonts/instrument-serif-italic-latin-ext.woff2',
+  'fonts/manrope.woff2',
   'js/app.js',
   'js/abc.js',
   'js/songs.js',
