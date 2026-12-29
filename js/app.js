@@ -47,7 +47,7 @@ function card(song) {
 }
 
 function renderPiano() {
-  document.title = 'Пианино · Музыка';
+  document.title = 'Пианино · ShopenBach';
   const n = SONGS.length;
   view.innerHTML = `
     <section class="hero">
@@ -97,7 +97,7 @@ let lastWidth = 0;
 function renderSong(id) {
   const song = SONGS.find((s) => s.id === id);
   if (!song) { location.hash = '#/piano'; return; }
-  document.title = `${song.title} · Музыка`;
+  document.title = `${song.title} · ShopenBach`;
   view.innerHTML = `
     <div class="song-bar">
       <a class="back" href="#/piano">${icon('back')}<span>Все песни</span></a>
@@ -175,7 +175,7 @@ window.addEventListener('resize', () => {
 /* ───────── гитара ───────── */
 
 function renderGuitar() {
-  document.title = 'Гитара · Музыка';
+  document.title = 'Гитара · ShopenBach';
   view.innerHTML = `
     <section class="hero">
       <h1 class="hero-title">Гитара</h1>
@@ -186,6 +186,11 @@ function renderGuitar() {
       <p>Скоро здесь будут песни для гитары</p>
     </div>`;
   window.scrollTo(0, 0);
+}
+
+// Офлайн-режим и установка на экран «Домой»
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
 window.addEventListener('hashchange', route);

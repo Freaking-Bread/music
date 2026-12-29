@@ -31,7 +31,8 @@ body[data-mode='guitar'] {
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+a, button { touch-action: manipulation; }
 
 body {
   margin: 0;
@@ -84,7 +85,14 @@ button { font: inherit; color: inherit; }
   transition: background .3s;
 }
 .brand-mark .ico { width: 20px; height: 20px; }
-.brand-name { font-size: 18px; }
+.brand-name {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.brand-name b { font-weight: 400; font-style: italic; color: var(--accent); }
 
 .switch {
   display: flex;
@@ -384,12 +392,20 @@ button { font: inherit; color: inherit; }
 }
 .empty-icon .ico { width: 30px; height: 30px; }
 
+/* приложение на экране «Домой» (iPhone): без выделения текста при долгом нажатии на кнопки */
+@media (display-mode: standalone) {
+  .switch, .chips, .zoom, .back { -webkit-user-select: none; user-select: none; }
+}
+
 /* ───────── телефон ───────── */
 
 @media (max-width: 640px) {
   .topbar { padding-left: 14px; padding-right: 14px; }
-  .brand-name { display: none; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+  .brand-name { font-size: 22px; }
   .switch-btn { padding: 8px 13px; font-size: 14.5px; }
+  .switch-btn .ico { display: none; }
   .view { padding-left: 14px; padding-right: 14px; }
   .chips { margin: 0 -14px; padding: 2px 14px; }
   .hero { padding-top: 24px; }
@@ -398,4 +414,8 @@ button { font: inherit; color: inherit; }
   .card-notes { padding-top: 8px; }
   .sheet { padding: 12px 6px 6px; border-radius: 16px; }
   .song-head { padding-bottom: 20px; }
+}
+
+@media (max-width: 359px) {
+  .brand-mark { display: none; }
 }
