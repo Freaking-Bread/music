@@ -1,344 +1,721 @@
-// Мелодии для пианино в нотации ABC.
-// rh — правая рука (скрипичный ключ), lh — левая (басовый ключ; если нет — паузы).
-// Подписи «до-ре-ми» под нотами строятся автоматически, без диезов и бемолей.
-// Повторы ×2 / ×3 — знаками репризы и подписью над нотой, как в тетради.
+// Сгенерировано: мелодии и левая рука — из оригинальных аранжировок (Hooktheory, MIDI) и тетради.
+// rh — правая рука, lh — левая. Подписи «до-ре-ми» под нотами строятся автоматически.
 
-export const CATEGORIES = [
-  { id: 'classic', name: 'Классика' },
-  { id: 'screen', name: 'Кино, игры, мемы' },
-  { id: 'hits', name: 'Зарубежные хиты' },
-  { id: 'ru', name: 'Русские' },
-  { id: 'holiday', name: 'Праздники' },
-];
+export const CATEGORIES = [{"id": "classic", "name": "Классика"}, {"id": "screen", "name": "Кино, игры, мемы"}, {"id": "hits", "name": "Зарубежные хиты"}, {"id": "ru", "name": "Русские"}, {"id": "holiday", "name": "Праздники"}];
 
 export const SONGS = [
-  // ───────────── Русские ─────────────
   {
-    id: 'dulo', title: 'Дуло', artist: 'MORGENSHTERN', cat: 'ru',
-    M: '4/4', L: '1/8', K: 'Gm',
-    parts: [
-      { name: 'Тема', rh: 'G A B c d2 d2 | d2 d2 e2 d2 | G A B c d2 d2 | d2 B2 A2 G2 |' },
-      { name: 'Продолжение', rh: 'G A B c d2 d2 | d2 d2 e2 d2 | G A B c c2 c2 | c2 B2 A2 G2 |]' },
-    ],
-  },
-  {
-    id: 'devyatka', title: 'Мальчик на девятке', artist: 'DEAD BLONDE', cat: 'ru',
-    M: '4/4', L: '1/8', K: 'C',
-    parts: [
-      { name: 'Мотив', rh: 'D2 D2 D2 A,2 | A G F G F2 D2 | D2 F G A2 F2 | G F E F E4 |]' },
-    ],
-  },
-  {
-    id: 'roses', title: 'Миллион алых роз', artist: 'Р. Паулс · А. Пугачёва', cat: 'ru',
-    M: '3/4', L: '1/4', K: 'C',
+    id: "dulo",
+    title: "Дуло",
+    artist: "MORGENSHTERN",
+    cat: "ru",
+    M: "4/4",
+    L: "1/8",
+    K: "Gm",
     parts: [
       {
-        name: 'Припев',
-        rh: `e e e | d d d | c c c | d e f | f f f | e e e | d d d | c d e |
-             e e e | d d d | c c c | B c d | d d d | c c c | B B B | c B A |]`,
+        name: "Тема",
+        rh: "G A B c d2 d2 | d2 d2 e2 d2 | G A B c d2 d2 | d2 B2 A2 G2 |",
+        lh: "[G,,D,G,]8 | [C,E,G,]8 | [G,,D,G,]8 | [D,^F,A,]4 [G,,D,G,]4 |",
+      },
+      {
+        name: "Продолжение",
+        rh: "G A B c d2 d2 | d2 d2 e2 d2 | G A B c c2 c2 | c2 B2 A2 G2 |]",
+        lh: "[G,,D,G,]8 | [C,E,G,]8 | [G,,D,G,]4 [C,E,G,]4 | [D,^F,A,]4 [G,,D,G,]4 |]",
       },
     ],
   },
   {
-    id: 'nikolay', title: 'Николай', artist: '55x55', cat: 'ru',
-    M: '4/4', L: '1/8', K: 'C',
-    parts: [
-      { name: 'Мотив', rh: 'e e e z | A B e2 A4 | e e e e A B e ^f | =f4 z4 |]' },
-    ],
-  },
-  {
-    id: 'uleti', title: 'Улети', artist: 'T-Fest', cat: 'ru',
-    M: '4/4', L: '1/8', K: 'C',
-    parts: [
-      { name: 'Мотив', rh: 'B2 e2 d2 | d d d d c2 B2 |]' },
-    ],
-  },
-
-  // ───────────── Зарубежные хиты ─────────────
-  {
-    id: 'slave', title: 'I Wanna Be Your Slave', artist: 'Måneskin', cat: 'hits',
-    M: '4/4', L: '1/8', K: 'E',
+    id: "devyatka",
+    title: "Мальчик на девятке",
+    artist: "DEAD BLONDE",
+    cat: "ru",
+    M: "4/4",
+    L: "1/8",
+    K: "Dm",
     parts: [
       {
-        name: 'Тема',
-        rh: '|: C c G G G G2 G | A G F G C2 "^×3"C2 :| C E E E E E2 E | F D D D E D C2 |]',
+        name: "Припев",
+        rh: "|: D2 D2 D2 A,2 | A G F G F2 D2 | D2 F G A2 F2 | G F E F \"^×2\"E4 :|",
+        lh: "|: [D,F,A,]8 | [F,A,C]8 | [B,,D,F,]8 | [A,,^C,E,]8 :|",
       },
     ],
   },
   {
-    id: 'badguy', title: 'Bad Guy', artist: 'Billie Eilish', cat: 'hits',
-    M: '4/4', L: '1/8', K: 'Gm',
-    parts: [
-      { name: 'Куплет', rh: '|: G2 G2 A2 G2 | G G G A G2 "^×2"F2 :| c2 c2 d2 c2 | c c c d c2 G2 |]' },
-      { name: 'Рифф', rh: 'D D A D D D D D |]' },
-      { name: 'Припев', rh: '|: G d G c d c "^×3"B2 :: c g c f g f "^×2"e2 :|' },
-      { name: 'Рифф выше', rh: 'd a d f d d d d |]' },
-    ],
-  },
-  {
-    id: 'believer', title: 'Believer', artist: 'Imagine Dragons', cat: 'hits',
-    M: '4/4', L: '1/8', K: 'D',
-    parts: [
-      { name: 'Припев', rh: '|: A3 F c c c2 | A2 c c c4 | A2 A2 c4 | c2 c2 "^×2"A4 :|' },
-    ],
-  },
-  {
-    id: 'moveit', title: 'I Like to Move It', artist: 'Reel 2 Real', cat: 'hits',
-    M: '4/4', L: '1/8', K: 'C',
+    id: "roses",
+    title: "Миллион алых роз",
+    artist: "Р. Паулс · А. Пугачёва",
+    cat: "ru",
+    M: "3/4",
+    L: "1/4",
+    K: "Am",
     parts: [
       {
-        name: 'Тема',
-        rh: '|: C2 C2 C2 C2 | G4 E2 E2 | D2 F2 D2 G2 | C2 C2 C2 C2 | G4 E2 "^×2"E2 :|',
-        lh: '|: C,2 C,2 C,2 C,2 | [C,G,]4 [C,G,]4 | G,,2 G,,2 G,,2 G,,2 | C,2 C,2 C,2 C,2 | [C,G,]4 [C,G,]4 :|',
+        name: "Припев",
+        rh: "e e e | d d d | c c c | d e f | f f f | e e e | d d d | c d e |\n             e e e | d d d | c c c | B c d | d d d | c c c | B B B | c B A |]",
+        lh: "A,, [C,E,] [C,E,] | A,, [C,E,] [C,E,] | A,, [C,E,] [C,E,] | D, [F,A,] [F,A,] | D, [F,A,] [F,A,] | D, [F,A,] [F,A,] | D, [F,A,] [F,A,] | A,, [C,E,] [C,E,] | A,, [C,E,] [C,E,] | A,, [C,E,] [C,E,] | A,, [C,E,] [C,E,] | D, [F,A,] [F,A,] | E,, [^G,,D,] [^G,,D,] | E,, [^G,,D,] [^G,,D,] | E,, [^G,,D,] [^G,,D,] | A,, [C,E,] [C,E,] |]",
       },
     ],
   },
   {
-    id: 'rickroll', title: 'Never Gonna Give You Up', artist: 'Rick Astley', cat: 'hits',
-    M: '4/4', L: '1/16', K: 'C',
+    id: "nikolay",
+    title: "Николай",
+    artist: "55x55",
+    cat: "ru",
+    M: "4/4",
+    L: "1/8",
+    K: "Am",
     parts: [
       {
-        name: 'Припев',
-        rh: `GAcA e3 e3 d6 | GAcA d3 d3 c3 B A2 | GAcA c3 d B3 A G2 z2 | z2 G2 d4 c8 |
-             GAcA e3 e3 d6 | GAcA g4 B2 c3 B A2 | GAcA c3 d B3 A G2 z2 | z2 G2 d4 c8 |]`,
+        name: "Мотив",
+        rh: "e e e z | A B e2 A4 | e e e e A B e ^f | =f4 z4 |]",
+        lh: "z4 | [A,,E,A,]8 | [A,,E,A,]4 [D,^F,A,]4 | [D,F,A,]4 z4 |]",
       },
     ],
   },
   {
-    id: 'sna', title: 'Seven Nation Army', artist: 'The White Stripes', cat: 'hits',
-    M: '4/4', L: '1/8', K: 'C',
+    id: "uleti",
+    title: "Улети",
+    artist: "T-Fest",
+    cat: "ru",
+    M: "4/4",
+    L: "1/8",
+    K: "Bm",
     parts: [
-      { name: 'Рифф', rh: 'E3 E G3/2 E3/2 D | C4 B,4 | E3 E G3/2 E3/2 D | C2 D C B,4 |]' },
-    ],
-  },
-  {
-    id: 'shape', title: 'Shape of You', artist: 'Ed Sheeran', cat: 'hits',
-    M: '4/4', L: '1/8', K: 'C#m',
-    parts: [
-      { name: 'Вступление', rh: '|: c2 e2 c c e2 | c c e2 c _e c "^×2"B :|' },
       {
-        name: 'Куплет',
-        rh: `c2 e e e e e e | e e e e e e e e | g2 g2 g4 |
-             B g g g g g g f | f f f f f e f f | f f e c4 z |
-             c c g g g g g g | g g f g g g g g | g B g g f f e g | f4 z4 |
-             e e e e B4 | g g g f f f f f | e f f f c4 |]`,
+        name: "Мотив",
+        rh: "B2 e2 d2 | d d d d c2 B2 |]",
+        lh: "[B,,D,F,]6 | [A,,C,E,]4 [E,,G,,B,,]4 |]",
       },
     ],
   },
   {
-    id: 'animals', title: 'Animals', artist: 'Martin Garrix', cat: 'hits',
-    M: '4/4', L: '1/16', K: 'G',
+    id: "slave",
+    title: "I Wanna Be Your Slave",
+    artist: "Måneskin",
+    cat: "hits",
     parts: [
       {
-        name: 'Дроп',
-        rh: '|: EEEEEEEE d2 d2 B4 | E2 E2 E2 E2 d2 d2 B4 | E4 F4 G4 F2 E2 | G4 F4 E8 | F4 G4 F4 E2 "^×2"D2 :|',
+        name: "Куплет",
+        M: "4/4",
+        L: "1/16",
+        K: "C#m",
+        rh: "c2 G2 G2 G2 G3 G- G2 A2- | A2 G2 F2 G2 C3 C- C z C2 | c2 G2 G2 G2 G3 G- G2 A2- | A2 G2 F2 G2 C3 C- C z C2 | c2 G2 G2 G2 G3 G- G2 A2- | A2 G2 F2 G2 C3 C- C z C2 | E2 E2 E2 E2 E3 E- E2 D2- | D2 D2 D2 E2 D3 C- C2 z2 | z16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 |]",
+        lh: "[C,E,G,]12- [C,E,G,]2 [A,,C,E,]2 | [A,,C,E,]2 [G,,B,,D,]2 [F,,A,,C,]2 [G,,B,,D,]2 [C,E,G,]8 | [C,E,G,]12- [C,E,G,]2 [A,,C,E,]2 | [A,,C,E,]2 [G,,B,,D,]2 [F,,A,,C,]2 [G,,B,,D,]2 [C,E,G,]8 | [C,E,G,]12- [C,E,G,]2 [A,,C,E,]2 | [A,,C,E,]2 [G,,B,,D,]2 [F,,A,,C,]2 [G,,B,,D,]2 [C,E,G,]8 | [E,,G,,B,,]12- [E,,G,,B,,]2 [D,F,B,]2 | [D,F,B,]8 [C,E,G,]8 | z16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 |]",
       },
     ],
   },
   {
-    id: 'cantfeel', title: "Can't Feel My Face", artist: 'The Weeknd', cat: 'hits',
-    M: '4/4', L: '1/8', K: 'C',
-    parts: [
-      { name: 'Куплет', rh: '|: C2 D2 E2 E2 | E2 G2 D2 D2 | D C D D C2 "^×3"A,2 :| C2 B,2 A,4 | C2 B,2 B,2 A,2 |]' },
-      {
-        name: 'Перед припевом', K: 'F',
-        rh: 'A A A G B A G2 | E2 G2 A4 | A A A G B A G2 | A4 E4 | A A A G B A G2 | E2 G2 A4 |]',
-      },
-      {
-        name: 'Припев', K: 'F',
-        rh: '|: A A A G B A G2 | G G G A c2 e2 | e d c d d2 c2 | e d d e4 z | c2 d2 d2 A2 | c2 d2 d2 "^×2"A2 :|',
-      },
-    ],
-  },
-
-  // ───────────── Кино, игры, мемы ─────────────
-  {
-    id: 'dalyoko', title: 'Прекрасное далёко', artist: 'Е. Крылатов · «Гостья из будущего»', cat: 'screen',
-    M: '4/4', L: '1/8', K: 'Am',
+    id: "badguy",
+    title: "Bad Guy",
+    artist: "Billie Eilish",
+    cat: "hits",
     parts: [
       {
-        name: 'Куплет',
-        rh: `C D E E E2 E2 | c E E E F2 D2 | B, C D D D2 D2 | F F E D C4 ||
-             F G A A A2 A2 | G F E D F2 E2 | F G A A A2 A2 | A A ^G A A4 |]`,
+        name: "Вступление (бас)",
+        M: "4/4",
+        L: "1/16",
+        K: "Gm",
+        rh: "G4 z2 G2 B2 G2- G2 G2- | G2 G2- G2 G2 B2 G2 F4 | G4 z2 G2 B2 G2- G2 G2- | G2 G2- G2 G2 B2 G2 F4 | c4 z2 c2 e2 c2- c2 c2- | c2 c2- c2 c2 e2 c2 g4 | d4 z2 d2 ^f2 d2- d2 D2- | D2 D2- D2 D2- D2 z2 z4 |]",
+        lh: "[G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [C,E,G,]16 | [C,E,G,]16 | [D,^F,C]16 | [D,^F,C]16 |]",
       },
       {
-        name: 'Припев',
-        rh: '|: E c c c c c c B | B d d c B B c A | A A A G F E G c | e d e f "^×2"e4 :|',
-      },
-      { name: 'Концовка', rh: 'F2 E2 A2 c2 | F F ^G B ^G A3 |]' },
-    ],
-  },
-  {
-    id: 'gena', title: 'Пусть бегут неуклюже', artist: 'В. Шаинский · песенка крокодила Гены', cat: 'screen',
-    M: '3/4', L: '1/8', K: 'Eb',
-    parts: [
-      {
-        name: 'Вступление',
-        rh: `G2 A2 G2 | C D E2 C2 | G2 A2 G2 | D E F2 D2 | G2 A2 G2 | D E F G A G |
-             c2 d2 c2 | F G A2 F2 | c2 d2 c2 | F G A2 c2 | B2 A2 c2 | G2 E2 D2 | F2 E2 C2 ||`,
-      },
-      {
-        name: 'Куплет',
-        rh: 'C E E2 D2 | D F F2 E2 | E G G2 F2 | A2 G2 B2 | G B B2 A2 | F A A2 G2 | E G F G C2 |]',
+        name: "Проигрыш",
+        M: "4/4",
+        L: "1/16",
+        K: "Gm",
+        rh: "G2 d2- d2 G2 ^c2 d2 c2 B2 | G2 d2- d2 G2 ^c2 d2 c2 B2 | G2 d2- d2 G2 ^c2 d2 c2 B2 | G2 d2- d2 G2 ^c2 d2 c2 B2 | c2 g2- g2 c2 ^f2 g2 f2 e2 | c2 g2- g2 c2 ^f2 g2 f2 e2 | d2 a2- a2 d2 ^f2 d2- d2 c2 | c16 |]",
+        lh: "[G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [C,E,G,]16 | [C,E,G,]16 | [D,^F,C]16 | [D,^F,C]16 |]",
       },
     ],
   },
   {
-    id: 'fnaf', title: 'FNAF — шкатулка Фредди', artist: 'Ж. Бизе · «Куплеты Тореадора»', cat: 'screen',
-    M: '4/4', L: '1/8', K: 'A',
+    id: "believer",
+    title: "Believer",
+    artist: "Imagine Dragons",
+    cat: "hits",
     parts: [
-      { name: 'Мелодия', rh: 'B3 c B2 G G | G3 F G2 A G | A3 F B2 G2 | E3 C F2 C2 |]' },
-    ],
-  },
-  {
-    id: 'bumer', title: 'Бумер', artist: 'Тема из фильма', cat: 'screen',
-    M: '4/4', L: '1/8', K: 'C',
-    parts: [
-      { name: 'Рифф', rh: 'E2 G2 G2 E2 | A G A G A G A B |]' },
-    ],
-  },
-  {
-    id: 'brigada', title: 'Бригада — «Димон»', artist: 'А. Шелыгин · тема из сериала', cat: 'screen',
-    M: '6/8', L: '1/8', K: 'Am',
-    parts: [
-      { name: 'Тема', rh: 'c B c c B c | c d e B A B | B A B A G A | A G A A B c | c3 B3 |]' },
-    ],
-  },
-  {
-    id: 'imperial', title: 'Imperial March', artist: 'Дж. Уильямс · «Звёздные войны»', cat: 'screen',
-    M: '4/4', L: '1/8', K: 'Gm',
-    parts: [
-      { name: 'Тема', rh: 'G2 G2 G2 E3/2 B/ | G2 E3/2 B/ G4 | d2 d2 d2 e3/2 B/ | ^F2 E3/2 B/ G4 |' },
       {
-        name: 'Вторая фраза',
-        rh: '|: g2 G2 g2 ^f3/2 =f/ | =e/ _e/ =e z ^G ^c2 =c3/2 =B/ | _B/ A/ _B z _E ^F2 _E3/2 _B/ | G2 E3/2 B/ "^×2"G4 :|',
+        name: "Припев",
+        M: "4/4",
+        L: "1/16",
+        K: "Am",
+        rh: "z8 A6 A2 | c2 c2 B2 A2 c2 c2 B2 A2 | A4 c4 z6 c2 | B4 ^G4 z8 | z8 A6 A2 | c2 c2 B2 A2 c2 c2 B2 A2 | A4 c4 z6 c2 | B4 ^G4 z8 | D4 ^D2 E2- E4- E z =D2 | D2 C2 D2 C2 D2 C2 D2 C2 | D4 ^D2 E2- E4 z2 =D2 | D2 C2 D2 C2 D2 C2 D2 C2 | z8 A6 A2 | c2 c2 B2 A2 c2 c2 B2 A2 | A4 c4 z6 c2 | B4 ^G4 z8 |]",
+        lh: "z8 [A,,C,E,]8 | [A,,C,E,]16 | [C,F,A,]16 | [B,,E,^G,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [C,F,A,]16 | [B,,E,^G,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [F,,A,,C,]16 | [^G,,B,,D,]16 | z8 [A,,C,E,]8 | [A,,C,E,]16 | [C,F,A,]16 | [B,,E,^G,]16 |]",
       },
     ],
   },
   {
-    id: 'gravity', title: 'Gravity Falls', artist: 'Brad Breeck · заставка', cat: 'screen',
-    M: '4/4', L: '1/8', K: 'Dm',
-    parts: [
-      { name: 'Вступление', rh: 'z2 D2 E2 F2 | A2 G2 A2 C2 | D E F E G A G F |' },
-      {
-        name: 'Тема',
-        rh: `F F F2 A A G F | A A A2 G A G F | F F F2 A A G F |
-             A A A2 c c c2 | F F F2 A A G F | B B B2 G c A c |`,
-      },
-      { name: 'Концовка', rh: 'F D F A E ^C E A | D8 |]' },
-    ],
-  },
-
-  // ───────────── Классика ─────────────
-  {
-    id: 'elise', title: 'К Элизе', artist: 'Л. ван Бетховен · Für Elise', cat: 'classic',
-    M: '3/8', L: '1/16', K: 'Am',
+    id: "moveit",
+    title: "I Like to Move It",
+    artist: "Reel 2 Real",
+    cat: "hits",
     parts: [
       {
-        name: 'Тема',
-        rh: `|: e^d | e^d e B =d c | A2 z C E A | B2 z E ^G B | c2 z E e^d |
-             e^d e B =d c | A2 z C E A | B2 z E c B | "^×2"A4 :|`,
-      },
-      {
-        name: 'Середина',
-        rh: 'B c d | e3 G f e | d3 F e d | c3 E d c | B2 z E e z | z e e\' z z ^d | e z z ^d e ^d |',
-      },
-      {
-        name: 'Тема и конец',
-        rh: `e^d e B =d c | A2 z C E A | B2 z E ^G B | c2 z E e^d |
-             e^d e B =d c | A2 z C E A | B2 z E c B | A6 |]`,
+        name: "Тема",
+        M: "4/4",
+        L: "1/16",
+        K: "Cm",
+        rh: "|: c3 z c3 z c3 z c2 g2 | e2 z2 e2 z2 d2 f2 d2 g2 | c3 z c3 z c3 z c2 g2 | e2 z2 e2 z2 d2 f2 d2 \"^×2\"g2 :|",
+        lh: "|: [C,E,G,]12- [C,E,G,]2 [G,,C,E,]2 | [E,G,B,]8 [D,F,B,]2 [F,,B,,D,]2 [D,G,B,]2 [G,,B,,D,]2 | [C,E,G,]12- [C,E,G,]2 [G,,C,E,]2 | [E,G,B,]8 [D,F,B,]2 [F,,B,,D,]2 [D,G,B,]2 [G,,B,,D,]2 :|",
       },
     ],
   },
   {
-    id: 'king', title: 'В пещере горного короля', artist: 'Э. Григ · «Пер Гюнт»', cat: 'classic',
-    M: '4/4', L: '1/4', K: 'Bm',
-    parts: [
-      { name: 'Тема', rh: 'B, C D E | F D F2 | =F C =F2 | E =C E2 | B, C D E | F D F B | A F D F | A4 |' },
-      { name: 'Тема октавой выше', rh: "B c d e | f d f2 | =f c =f2 | e =c e2 | B c d e | f d f b | a f d f | a4 |" },
-      { name: 'Вторая половина', rh: 'F ^G ^A B | c ^A c2 | d ^A d2 | c ^A c2 | F ^G ^A B | c ^A c f | e c ^A c | e4 |]' },
-    ],
-  },
-  {
-    id: 'mozart', title: 'Маленькая ночная серенада', artist: 'В. А. Моцарт · Eine kleine Nachtmusik', cat: 'classic',
-    M: '4/4', L: '1/8', K: 'G',
+    id: "rickroll",
+    title: "Never Gonna Give You Up",
+    artist: "Rick Astley",
+    cat: "hits",
     parts: [
       {
-        name: 'Начало',
-        rh: `G2 z D G2 z D | G D G B d2 z2 | c2 z A c2 z A | c A F A D2 z2 |
-             G4 G4 | B3/2 A/ G A/G/ F2 F2 | A c F A G2 G2 | B3/2 A/ G A/G/ F2 F2 |
-             A c F2 G G G F | E F G G B A G A | B B d c B c d2 | [Bd]4 [ce]4 |]`,
+        name: "Припев",
+        M: "4/4",
+        L: "1/16",
+        K: "D",
+        rh: "f3 f- f2 e2- e2 z2 A B c B | e3 e- e2 d2 c B- B2 A B d B | d3 e- e2 c B- B2 A2 z2 A2 | e4 d4 z4 A B d B | f3 f- f2 e2- e3 z A B c B | a3 c- c d- d c B4 A B c B | d3 e- e2 c2- c B A2 z2 A2 | e2 d2 d4 z8 |]",
+        lh: "[E,G,D]6 [A,,C,E,]2- [A,,C,E,]8 | [F,,A,,E,]6 [B,,D,A,]2- [B,,D,A,]8 | [E,G,D]6 [A,,C,E,]2- [A,,C,E,]8 | [F,,A,,E,]6 [B,,D,A,]2- [B,,D,A,]8 | [E,G,D]6 [A,,C,E,]2- [A,,C,E,]8 | [F,,A,,E,]6 [B,,D,A,]2- [B,,D,A,]8 | [E,G,D]6 [A,,C,E,]2- [A,,C,E,]8 | [F,,A,,E,]8 [B,,D,G,]4 [A,,C,G,]3 [D,G,B,] |]",
       },
     ],
   },
   {
-    id: 'sobachiy', title: 'Собачий вальс', artist: 'Народная мелодия', cat: 'classic',
-    M: '3/4', L: '1/8', K: 'C', chords: 'low',
-    parts: [
-      { name: 'Тема', rh: '|: _e ^c ^F2 [_B_g] "^×2"[_B_g] :| _e ^c ^F2 [_B_g]2 | _E2 [_B_g]2 ^C2 | [_B_g]2 [_B_g]2 z2 |]' },
-      {
-        name: 'Вариант ниже',
-        rh: '^F2 [_B_g]2 _E2 | [_B_g]2 ^C2 [_B_g]2 | [_B_g]2 ^C2 [_B_g]2 | _E2 [_B_g]2 ^F2 | [_B_g]2 [_B_g]2 z2 |]',
-      },
-    ],
-  },
-
-  {
-    id: 'wittgenstein', title: 'Wittgenstein', artist: 'Витгенштейн', cat: 'classic',
-    M: '4/4', L: '1/8', K: 'G',
-    parts: [
-      { name: 'Часть 1', rh: 'A,8 | C E A G A [EFc] [DGB]2 | z8 |' },
-      { name: 'Часть 2', rh: 'A,8 | E F c e [df]2 [eg]2 | _A2 B2 c2 _A2 | _A2 B2 c2 _A2 |]' },
-    ],
-  },
-
-  // ───────────── Праздники ─────────────
-  {
-    id: 'hbd', title: 'Happy Birthday', artist: 'С днём рождения', cat: 'holiday',
-    M: '3/4', L: '1/8', K: 'C',
+    id: "sna",
+    title: "Seven Nation Army",
+    artist: "The White Stripes",
+    cat: "hits",
     parts: [
       {
-        name: 'Мелодия',
-        rh: 'G3/2 G/ | A2 G2 c2 | B4 G3/2 G/ | A2 G2 d2 | c4 G3/2 G/ | g2 e2 c2 | B2 A2 f3/2 f/ | e2 c2 d2 | c6 |]',
+        name: "Рифф",
+        M: "4/4",
+        L: "1/16",
+        K: "Em",
+        rh: "e6 e2 g2 z e z2 d z | c8 B4 z4 | e6 e2 g2 z e- e z d2 | c3 d- d2 c2 B4 z4 |]",
+        lh: "[E,,^G,,B,,]8 [=G,,B,,D,]3 [E,,^G,,B,,]- [E,,G,,B,,]2 [D,F,A,]2 | [C,E,G,]8 [B,,^D,F,]4 z4 | [E,,^G,,B,,]8 [=G,,B,,D,]3 [E,,^G,,B,,]- [E,,G,,B,,]2 [D,F,A,]2 | [C,E,G,]3 [D,F,A,]- [D,F,A,]2 [C,E,G,]2 [B,,^D,F,]4 [A,,^C,E,]4 |]",
       },
     ],
   },
   {
-    id: 'yolochka', title: 'Маленькой ёлочке холодно зимой', artist: 'М. Красев', cat: 'holiday',
-    M: '2/4', L: '1/8', K: 'F',
-    parts: [
-      { name: 'Куплет', rh: 'c2 A A | c2 A A | c B A G | F4 | d2 f d | c2 A A | c B A G | F4 |]' },
-    ],
-  },
-  {
-    id: 'jingle', title: 'Jingle Bells', artist: 'Дж. Пьерпонт', cat: 'holiday',
-    M: '4/4', L: '1/4', K: 'C',
+    id: "shape",
+    title: "Shape of You",
+    artist: "Ed Sheeran",
+    cat: "hits",
     parts: [
       {
-        name: 'Куплет',
-        rh: `G e d c | G3 G/G/ | G e d c | A4 | A f e d | B4 | g g f d | e4 |
-             G e d c | G4 | G e d c | A3 A | A f e d | g g g g | a g f d | c4 |]`,
+        name: "Вступление",
+        M: "4/4",
+        L: "1/16",
+        K: "C#m",
+        rh: "|: c3 e- e2 c2 c3 e- e2 c2 | c3 e- e2 c2 d3 c- c2 \"^×2\"B2 :|",
+        lh: "|: [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 :|",
       },
       {
-        name: 'Припев',
-        rh: `e e e2 | e e e2 | e g c3/2 d/ | e4 | f f f3/2 f/ | f e e e/e/ | e d d e | d2 g2 |
-             e e e2 | e e e2 | e g c3/2 d/ | e4 | f f f f | f e e e/e/ | g g f d | c4 |]`,
+        name: "Куплет и предприпев",
+        M: "4/4",
+        L: "1/16",
+        K: "C#m",
+        rh: "z12 z3 B | e2 e e e e- e e- e e e e e e e e | e2 e2 g g- g g- g2 z2 z4 | b f g g- g g- g g f f f f f2 f f | f2 f f f e- e c z4 z B B c | f g g g g g g g g g g g- g g- g g | b2 f g f f f g- g3 e- e e e e | e3 b z f g g f f f f- f f- f f | f2 f2 f2 c c- c G G G B c c2 | c2 c2 c2 B2 c2 g2 f2 z2 | e f- f g f2 e2 c2 e2 g f f2 | c2 z2 b f g2 f e e2 c2 z2 | e f- f f f2 e2 f2 e2 c2 c2 | c2 z2 c2 B2 c2 g2 f2 z2 | f f- f g f2 e2 c2 e2 g f f2 | c2 z2 b f g2 f e e2 c2 c2 | b f g2 f e e2 c2 G2 B2 c2 |]",
+        lh: "z16 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,E,F,]3 [B,,D,F,]- [B,,D,F,]4 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,E,F,]3 [B,,D,F,]- [B,,D,F,]4 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,E,F,]3 [B,,D,F,]- [B,,D,F,]4 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,E,F,]3 [B,,D,F,]- [B,,D,F,]4 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,E,F,]3 [B,,D,F,]- [B,,D,F,]4 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,E,F,]3 [B,,D,F,]- [B,,D,F,]4 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,E,F,]3 [B,,D,F,]- [B,,D,F,]4 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]2 z2 z12 |]",
+      },
+      {
+        name: "Припев",
+        M: "4/4",
+        L: "1/16",
+        K: "C#m",
+        rh: "z6 E F G2 F E E2 F2 | F z z2 z C E F G2 F E E2 F2 | C z z2 z C E F G2 C2 E2 F2 | F z z2 z2 E F G2 F E F3 C | z6 F2 G2 B G F2 E2 | F2 z2 z C E F G2 F2 E2 F2 | C2 C C C C E F G2 C2 E2 F2 | F z z2 z2 E F G2 F E F3 C | C2 C2 E2 E2 F2 F2 G2 G2 | z6 E F G2 F E F3 C | C2 C2 E2 E2 F2 F2 G2 G2 | z6 E F G2 F E F3 C | C2 C2 E2 E2 F2 F2 G2 G2 | z6 E F G2 F E F3 C- | C z C C C C E F G2 C2 E2 F2 | F z z2 z2 E F G2 F E E2 F2 |]",
+        lh: "[C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 | [C,E,G,]8 [F,,A,,C,]8 | [A,,C,E,]8 [B,,D,F,]8 |]",
       },
     ],
   },
   {
-    id: 'shchedryk', title: 'Щедрик', artist: 'М. Леонтович · Carol of the Bells', cat: 'holiday',
-    M: '3/4', L: '1/8', K: 'Gm',
+    id: "animals",
+    title: "Animals",
+    artist: "Martin Garrix",
+    cat: "hits",
     parts: [
-      { name: 'Начало', rh: '|: B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B "^×2"G2 :|' },
+      {
+        name: "Дроп",
+        M: "4/4",
+        L: "1/16",
+        K: "Am",
+        rh: "z4 e e e e (3d2 d2 d2 c2 c A- | A2 A2 e e e e (3d2 d2 d2 f2 e2- | e2 A2 e e e e (3d2 d2 d2 c2 c A- | A2 A2 e e e e (3d2 d2 d2 z4 | z2 A2 e e e e (3d2 d2 d2 c2 c A- | A2 A2 e e e e (3d2 d2 d2 f2 e2- | e2 A2 e e e e (3d2 d2 d2 c2 c A | C3 C- C2 D2 E2 z2 G2 z2 |]",
+        lh: "[A,,C,E,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [A,,C,E,]8 [C,E,G,]4 [G,CE]4 |]",
+      },
+      {
+        name: "Перед дропом",
+        M: "4/4",
+        L: "1/16",
+        K: "Am",
+        rh: "c4 c2 d2 e4 g3 d- | d2 d2 c2 B2 A4 z4 | B2 B2 c2 c2 A4 z2 B B | B2 B2 c2 c2 A4 z4 | c4 c2 d2 e4 g3 d- | d2 d2 c2 B2 A4 z4 | B2 B2 c2 c2 A4 z2 B B | B2 B2 c2 c2 A4 z4 |]",
+        lh: "[A,,C,E,]8 [C,E,G,]6- [C,E,G,] [E,G,B,] | [E,G,B,]4 [C,E,G,]2 [B,,E,G,]2 [A,,C,E,]8 | [A,,C,E,]16 | [A,,C,E,]16 | [A,,C,E,]8 [C,E,G,]6- [C,E,G,] [E,G,B,] | [E,G,B,]4 [C,E,G,]2 [B,,E,G,]2 [A,,C,E,]8 | [A,,C,E,]16 | [A,,C,E,]16 |]",
+      },
     ],
   },
   {
-    id: 'hava', title: 'Hava Nagila', artist: 'Еврейская народная', cat: 'holiday',
-    M: '4/4', L: '1/4', K: 'Gm',
+    id: "cantfeel",
+    title: "Can't Feel My Face",
+    artist: "The Weeknd",
+    cat: "hits",
     parts: [
-      { name: 'Хава нагила', rh: 'D D ^F E | D2 ^F F | A G ^F2 | G G B A | G2 ^F E | D4 |' },
-      { name: 'Хава неранена', rh: '^F ^F E D | D D E E | D C C C | C E D C | G ^F E D |]' },
+      {
+        name: "Куплет",
+        M: "4/4",
+        L: "1/16",
+        K: "Am",
+        rh: "z12 c d- d e- | e2 e2 e2 g d- d d- d d- d2 c d- | d2 d2 d2 c A z4 c d- d e- | e2 e2 e2 g d- d d- d d- d2 c d- | d2 d2 d2 c A z4 c d- d e- | e2 e2 e2 g d- d d- d d- d2 c d- | d2 d2 d2 c A z4 c B- B B | A4 z2 G2- G z z2 c B- B B | A2 z2 z4 a2 a2 a2 g2 |]",
+        lh: "z16 | [G,,B,,D,]16 | [F,,A,,C,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [G,,B,,D,]16 | [F,,A,,C,]16 | [A,,C,E,]16 | [A,,C,E,]16 |]",
+      },
+      {
+        name: "Перед припевом и припев",
+        M: "4/4",
+        L: "1/16",
+        K: "Am",
+        rh: "^a2 =a2 g6 z2 e2 g2- | g2 a2 z4 a2 a2 a2 g2 | ^a2 =a2 g6 z2 a2 e2- | e4 z4 a2 a2 a2 g2 | _b2 a2 g6 z2 e2 g2- | g2 a2 z4 a2 a2 a2 g2 | _b2 a2 g4 z2 g2 g2 g2 | z2 a2 z2 c'2 z8 | ^d2 =d2 c2 d2 d2 c2 ^d2 =d2 | d4 z6 z2 c d- d d- | d2 A2 z6 z2 c d- d d- | d2 A2 z6 ^d2 =d2 z2 | ^d2 =d2 c2 d2 d2 c2 ^d2 =d2 | d4 z6 z2 c d- d d- | d2 A2 z6 z2 c d- d d- | d2 A2 z12 |]",
+        lh: "[G,,B,,D,]16 | [F,,A,,C,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [G,,B,,D,]16 | [F,,A,,C,]16 | [A,,C,E,]16 | [A,,C,E,]16 | [G,,B,,D,]16 | [F,,A,,C,]16 | [A,,C,E,]12 [G,,A,,C,]3 [A,,C,E,] | [A,,C,E,]16 | [G,,B,,D,]16 | [F,,A,,C,]16 | [A,,C,E,]12 [G,,A,,C,]3 [A,,C,E,] | [A,,C,E,]16 |]",
+      },
+    ],
+  },
+  {
+    id: "dalyoko",
+    title: "Прекрасное далёко",
+    artist: "Е. Крылатов · «Гостья из будущего»",
+    cat: "screen",
+    M: "4/4",
+    L: "1/8",
+    K: "Am",
+    parts: [
+      {
+        name: "Куплет",
+        rh: "C D E E E2 E2 | c E E E F2 D2 | B, C D D D2 D2 | F F E D C4 ||\n             F G A A A2 A2 | G F E D F2 E2 | F G A A A2 A2 | A A ^G A A4 |]",
+        lh: "[A,,C,E,]8 | [A,,C,E,]4 [D,F,A,]4 | [D,F,A,]8 | [E,^G,B,]4 [A,,C,E,]4 || [D,F,A,]4 [G,,B,,D,]4 | [G,,B,,D,]4 [C,E,G,]4 | [D,F,A,]8 | [E,^G,B,]8 |]",
+      },
+      {
+        name: "Припев",
+        rh: "|: E c c c c c c B | B d d c B B c A | A A A G F E G c | e d e f \"^×2\"e4 :|",
+        lh: "|: [A,,C,E,]4 [D,F,A,]4 | [E,^G,B,]4 [A,,C,E,]4 | [F,,A,,C,]4 [C,E,G,]4 | [G,,B,,D,]4 [C,E,G,]4 :|",
+      },
+      {
+        name: "Концовка",
+        rh: "F2 E2 A2 c2 | F F ^G B ^G A3 |]",
+        lh: "[D,F,A,]4 [A,,C,E,]4 | [E,^G,B,]4 [A,,C,E,]4 |]",
+      },
+    ],
+  },
+  {
+    id: "gena",
+    title: "Пусть бегут неуклюже",
+    artist: "В. Шаинский · песенка крокодила Гены",
+    cat: "screen",
+    parts: [
+      {
+        name: "Куплет",
+        M: "4/4",
+        L: "1/16",
+        K: "Cm",
+        rh: "|: z8 z2 C2 C2 E2 | E4 D4 z4 D2 F2 | F4 E4 z4 E2 G2 | G4 F4 z4 A2 G2 | B8 z4 G2 B2 | B4 A4 z4 F2 A2 | A4 G4 z4 E2 G2 | F8 G8 | C4 G c e g b a g a g f e d | c2 g2 g2 z2 g2 g2 \"^×2\"z4 :|",
+        lh: "|: z16 | [G,,=B,,F,]16 | [C,E,G,]16 | [B,,D,A,]16 | [E,G,B,]16 | [F,,A,,C,]16 | [C,E,G,]16 | [G,,=B,,F,]8 [G,,B,,F,]8 | [C,E,G,]8 [G,,=B,,F,]4 [G,,B,,F,]4 | [C,E,G,]16 :|",
+      },
+      {
+        name: "Припев",
+        M: "4/4",
+        L: "1/16",
+        K: "Cm",
+        rh: "z12 G2 A2 | G4 C2 D2 E2 C2 G2 A2 | G4 D2 E2 F2 D2 G2 A2 | G4 D2 E2 F4 G2 A2 | G8 z4 c2 ^c2 | c4 F2 G2 A2 F2 c2 _d2 | c4 F2 G2 A2 c2 B2 A2 | c4 A2 F2 D4 F2 E2 | C8 z2 C2 C2 E2 |]",
+        lh: "z16 | [C,E,G,]16 | [=B,,D,G,]16 | [G,,=B,,F,]16 | [C,E,G,]16 | [C,=E,B,]16 | [F,,A,,C,]16 | [G,,C,E,]8 [G,,=B,,D,]8 | [C,E,G,]16 |]",
+      },
+    ],
+  },
+  {
+    id: "fnaf",
+    title: "FNAF — шкатулка Фредди",
+    artist: "Ж. Бизе · «Кармен», тема Тореадора",
+    cat: "screen",
+    parts: [
+      {
+        name: "Мелодия",
+        M: "2/4",
+        L: "1/16",
+        K: "E",
+        rh: "B4 c3 B | G4 G2- (3G- G A | G3 F G3 A | G6 z2 | A4 F3 B | G8 | E4 C3 F | B,6 z2 |]",
+        lh: "[E,,G,,B,,]4 [B,,C,E,]4 | [E,,G,,B,,]4 [B,,E,G,]4 | [E,,G,,B,,]4 [B,,E,G,]4 | [E,,G,,B,,]4 [B,,E,G,]4 | [F,,A,,E,]4 [B,,D,A,]4 | [E,,G,,B,,]4 [D,,E,,G,,]4 | [C,E,B,]4 [F,,^A,,E,]4 | [B,,D,F,]8 |]",
+      },
+    ],
+  },
+  {
+    id: "bumer",
+    title: "Бумер",
+    artist: "Тема из фильма",
+    cat: "screen",
+    M: "4/4",
+    L: "1/16",
+    K: "Am",
+    parts: [
+      {
+        name: "Рифф",
+        rh: "|: E4 G4 G4 E4 | A2 G2 A2 G2 A2 G2 A2 \"^×4\"B2 :|",
+        lh: "|: E,,3 E,,3 E,,2 C,3 C,3 C, C, | A,,3 A,,3 A,,2 G,,3 G,,3 G,, G,, :|",
+      },
+    ],
+  },
+  {
+    id: "brigada",
+    title: "Бригада — «Димон»",
+    artist: "А. Шелыгин · тема из сериала",
+    cat: "screen",
+    M: "6/8",
+    L: "1/8",
+    K: "Am",
+    parts: [
+      {
+        name: "Тема",
+        rh: "c B c c B c | c d e B A B | B A B A G A | A G A A B c | c3 B3 |]",
+        lh: "[A,,E,A,]6 | [C,E,G,]3 [E,,B,,E,]3 | [E,,B,,E,]3 [A,,E,A,]3 | [A,,E,A,]3 [F,,C,F,]3 | [E,,B,,E,]6 |]",
+      },
+    ],
+  },
+  {
+    id: "witcher",
+    title: "Ведьмаку заплатите чеканной монетой",
+    artist: "Сериал «Ведьмак» · Toss a Coin to Your Witcher",
+    cat: "screen",
+    M: "4/4",
+    L: "1/16",
+    K: "Bbm",
+    parts: [
+      {
+        name: "Припев",
+        rh: "B3 d3 f3 e3 d2 e2 | f4 f2 e2 d2 c2 d4 | B4 f2 e2 d2 c2 d4 | B4 A2 B2 d8 | B3 d3 f3 e3 d2 e2 | f4 f2 a2 f2 e2 f4 | f6 =a6 b4 |]",
+        lh: "[B,,D,F,]8 [F,,=A,,C,]8 | [D,F,A,]8 [E,=G,B,]8 | [B,,D,F,]8 [A,,C,E,]8 | [B,,D,F,]16 | [B,,D,F,]8 [F,,=A,,C,]8 | [D,F,A,]8 [E,=G,B,]8 | [F,,=A,,C,]16 |]",
+      },
+    ],
+  },
+  {
+    id: "imperial",
+    title: "Imperial March",
+    artist: "Дж. Уильямс · «Звёздные войны»",
+    cat: "screen",
+    parts: [
+      {
+        name: "Тема",
+        M: "4/4",
+        L: "1/16",
+        K: "Gm",
+        rh: "G3 z G3 z G3 z E2 z B | G3 z E2 z B G6- G z | d3 z d3 z d3 z e2 z B | _G3 z E2 z B =G6- G z | g3 z G2 z G g3 z ^f3 =f | =e _e =e z z2 ^G z ^c3 z =c2 z =B | B A B z z2 E2 ^F4 E3 G | B3 z G2 z B d6- d z | g3 z G2 z G g3 z ^f3 =f | =e _e =e z z2 ^G z ^c3 z =c2 z =B | B A B z z2 E2 _G4 E3 B | G3 z E2 z B G6- G z |]",
+        lh: "[G,,B,,D,]12 [_G,,B,,E,]4 | [G,,B,,D,]4 [_G,,B,,E,]4 [=G,,B,,D,]8 | [G,,B,,D,]12 [_G,,B,,E,]4 | [_G,,B,,E,]4 [C,E,B,]4 [=G,,B,,D,]8 | [G,,B,,E,]8 [G,,D,E,]4 [D,E,G,]4 | [C,E,G,]16 | [E,_G,B,]16 | [G,,B,,D,]16 | [G,,B,,E,]8 [G,,D,E,]4 [D,E,G,]4 | [C,E,G,]16 | [E,_G,B,]12 [C,E,B,]4 | [G,,B,,D,]4 [E,_G,B,]4 [G,,B,,D,]8 |]",
+      },
+    ],
+  },
+  {
+    id: "gravity",
+    title: "Gravity Falls",
+    artist: "Brad Breeck · заставка",
+    cat: "screen",
+    parts: [
+      {
+        name: "Вступление",
+        M: "4/4",
+        L: "1/16",
+        K: "Dm",
+        rh: "f2 d2 A2 d2 f2 d2 A2 d2 | f2 c2 A2 c2 f2 c2 A2 c2 | [A,e]2 ^c2 A2 c2 e2 c2 A2 c2 | [A,e]2 ^c2 A2 c2 [A,e]4 a4 |]",
+        lh: "[D,,D,]16 | [F,,F,]16 | A,,16 | A,,8 A,,8 |]",
+      },
+      {
+        name: "Тема",
+        M: "4/4",
+        L: "1/16",
+        K: "Dm",
+        rh: "d12 e4 | f16 | a6 g2- g4 a4 | c16 | d8 z4 e4 | f8 e8 | a16 | g8 f8 |]",
+        lh: "D,,4 z2 A,,2 D,2 A,,2 F,2 D,2 | A,,2 D,2 D,2 A,,2 F,2 D,2 A,,2 D,2 | F,2 C,2 z2 C,2 z4 C,2 z2 | F,2 C,2 z2 C,2 z4 C,2 z2 | B,,2 F,2 B,2 F,2 z2 B,2 F,2 B,2 | B,,2 F,2 B,2 F,2 z2 B,2 F,2 B,2 | C,2 G,2 z2 G,2 z4 G,2 C,2 | A,2 z2 A,2 z2 z8 |]",
+      },
+      {
+        name: "Вторая часть",
+        M: "4/4",
+        L: "1/16",
+        K: "Dm",
+        rh: "z4 f4 f4 f4 | a4 a4 g4 f4 | z4 a4 a4 a4 | g4 a4 g4 f4 | z4 f4 f4 f4 | a4 a4 g4 f4 | z4 a4 a4 a4 | z4 ^c'4 c'4 c'4 | z4 f4 f4 f4 | a4 a4 g4 f4 | z4 b4 b4 b4 | g8 c'8 | a8 ^c'4 A4 |]",
+        lh: "D,2 A,2 D2 A,2 D,2 A,2 D2 A,2 | [D,A,]2 A,2 [A,D]2 A,2 D,2 A,2 E,2 A,2 | F,,2 C,2 F,2 C,2 F,,2 C,2 F,2 C,2 | F,,2 C,2 F,2 C,2 F,,2 C,2 F,2 C,2 | B,,2 F,2 [F,B,]2 F,2 [B,,F,]2 F,2 [F,B,]2 F,2 | B,,2 F,2 B,2 F,2 B,,2 F,2 [F,B,]2 F,2 | C,2 G,2 C2 G,2 C,2 G,2 B,,2 G,2 | A,,2 E,2 A,2 E,2 A,,2 E,2 A,2 E,2 | D,2 A,2 D2 A,2 D,2 A,2 E,2 A,2 | F,,2 C,2 F,2 C,2 F,,2 C,2 F,2 C,2 | B,,2 F,2 B,2 F,2 B,,2 F,2 B,2 F,2 | [C,G,]2 G,2 C2 G,2 C,2 G,2 C2 G,2 | A,,2 E,2 A,2 E,2 A,2 E,2 z4 |]",
+      },
+      {
+        name: "Концовка",
+        M: "4/4",
+        L: "1/16",
+        K: "Dm",
+        rh: "f2 d2 f2 a2 e2 ^c2 a2 ^c'2 | d'8 D8 |]",
+        lh: "[D,A,]8 z8 | z8 D,8 |]",
+      },
+    ],
+  },
+  {
+    id: "elise",
+    title: "К Элизе",
+    artist: "Л. ван Бетховен · Für Elise",
+    cat: "classic",
+    parts: [
+      {
+        name: "Тема",
+        M: "3/4",
+        L: "1/16",
+        K: "Am",
+        rh: "z8 e2 ^d2 | e2 ^d2 e2 B2 =d2 c2 | A2 z2 z2 C2 E2 A2 | B2 z2 z2 E2 ^G2 B2 | c2 z2 z2 E2 e2 ^d2 | e2 ^d2 e2 B2 =d2 c2 | A2 z2 z2 C2 E2 A2 | B2 z2 z2 E2 c2 B2 | A2 z2 z6 z2 |]",
+        lh: "z12 | z12 | A,,2 E,2 A,2 z2 z4 | E,,2 B,,2 E,2 z2 z4 | A,,2 E,2 A,2 z2 z4 | z12 | A,,2 E,2 A,2 z2 z4 | E,,2 B,,2 E,2 z2 z4 | A,,2 E,2 A,2 z2 z4 |]",
+      },
+      {
+        name: "Середина",
+        M: "3/4",
+        L: "1/16",
+        K: "Am",
+        rh: "z6 B2 c2 d2 | e2 z2 C2 G2 f2 e2 | d2 z2 z2 F2 e2 d2 | c2 z2 z2 E2 d2 c2 | B2 z2 E2 E2 e2 E2 | e2 e2 e'2 ^d2 e2 d2 | e2 ^d2 e2 d2 e2 d2 | e2 ^d2 e2 B2 =d2 c2 |]",
+        lh: "z12 | C,2 G,2 C2 z2 z4 | G,,2 F,2 G,2 z2 z4 | A,,2 E,2 A,2 z2 z4 | E,,2 B,,2 E,2 z2 z4 | z12 | z12 | z12 |]",
+      },
+      {
+        name: "Тема снова",
+        M: "3/4",
+        L: "1/16",
+        K: "Am",
+        rh: "z8 e2 ^d2 | e2 ^d2 e2 B2 =d2 c2 | A2 z2 z2 C2 E2 A2 | B2 z2 z2 E2 ^G2 B2 | c2 z2 z2 E2 e2 ^d2 | e2 ^d2 e2 B2 =d2 c2 | A2 z2 z2 C2 E2 A2 | B2 z2 z2 E2 c2 B2 | A2 z2 z6 z2 |]",
+        lh: "z12 | z12 | A,,2 E,2 A,2 z2 z4 | E,,2 B,,2 E,2 z2 z4 | A,,2 E,2 A,2 z2 z4 | z12 | A,,2 E,2 A,2 z2 z4 | E,,2 B,,2 E,2 z2 z4 | A,,2 E,2 A,2 z2 z4 |]",
+      },
+      {
+        name: "Эпизод в фа мажоре",
+        M: "3/4",
+        L: "1/16",
+        K: "A",
+        rh: "z6 E2 E2 E2 | (3A, C E- E2- E4 A3 G | G4 F4 d3 c | c2 B2 A2 G2 F2 E2 | D4 C3 D C B, C D | E8 F2 ^^F2 | G6 G2 A2 C2 | E8 F3 ^D | E B B, B C B ^D B E B F B | G B e ^d c B A G F B A F | E B B, B C B ^D B E B F B | G B e ^d c B A G F B A F | G A G ^^F G ^D G F G D G F | G6 ^D2 G2 ^^F2 | G6 ^D2 G2 ^^F2 |]",
+        lh: "z6 D,2 C,2 B,,2 | A,,2 E,2 A,2 z2 z4 | A,,2 F,2 A,2 z2 z4 | A,,2 G,2 A,2 z2 z4 | A,,2 E,2 A,2 z2 z4 | A,,2 E,2 A,2 z2 z4 | G,,2 E,2 G,2 z2 F,2 C2 | B,,2 G,2 B,2 z2 B,,2 A,2 | E,2 B,2 z2 A,,2 G,,2 F,2 | E,2 B,2 A,,2 E,2 B,,2 F,2 | E,2 B,2 z2 A,,2 G,,2 F,2 | E,2 B,2 A,,2 E,2 B,,2 F,2 | ^B,,2 G,2 z6 z2 | z12 | z12 |]",
+      },
+    ],
+  },
+  {
+    id: "king",
+    title: "В пещере горного короля",
+    artist: "Э. Григ · «Пер Гюнт»",
+    cat: "classic",
+    parts: [
+      {
+        name: "Тема",
+        M: "4/4",
+        L: "1/16",
+        K: "Bm",
+        rh: "B2 c2 d2 e2 f2 d2 f4 | ^e2 c2 e4 =e2 =c2 e4 | B2 c2 d2 e2 f2 d2 f2 b2 | a2 f2 d2 f2 a8 | B2 c2 d2 e2 f2 d2 f4 | ^e2 c2 e4 =e2 =c2 e4 | B2 c2 d2 e2 f2 d2 f2 b2 | a2 f2 d2 f2 a8 |]",
+        lh: "[B,,D,F,]16 | [B,,C,^E,]8 [B,,=C,=E,]8 | [B,,D,F,]16 | [D,F,A,]16 | [B,,D,F,]16 | [B,,C,^E,]8 [B,,=C,=E,]8 | [B,,D,F,]16 | [D,F,A,]16 |]",
+      },
+      {
+        name: "Вторая половина",
+        M: "4/4",
+        L: "1/16",
+        K: "B",
+        rh: "B2 c2 d2 e2 f2 d2 f4 | =g2 d2 g4 f2 d2 f4 | B2 c2 d2 e2 f2 d2 f4 | =g2 d2 g4 f8 | B2 c2 d2 e2 f2 d2 f4 | g2 d2 g4 f2 d2 f4 | B2 c2 d2 e2 f2 d2 f4 | g2 d2 g4 f8 |]",
+        lh: "[B,,D,F,]16 | [^^F,A,B,]8 [B,,D,^F,]8 | [B,,D,F,]16 | [^^F,B,D]8 [B,,D,^F,]8 | [B,,D,F,]16 | [G,B,D]8 [B,,D,F,]8 | [B,,D,F,]16 | [G,B,D]8 [B,,D,F,]8 |]",
+      },
+      {
+        name: "Финал",
+        M: "4/4",
+        L: "1/16",
+        K: "Bm",
+        rh: "B,,,4 ^E4 z8 | B,,,4 F4 z8 | B,2 C2 D2 E2 F2 D2 F2 B2 | ^A2 F2 A2 c2 B8 | B,,,4 ^E4 z8 | B,,,4 F4 z8 | B,2 C2 D2 E2 F2 D2 F2 B2 | ^A2 F2 A2 c2 B8 | B,,,4 ^E4 z8 | B,,,4 ^E4 z8 | B,,,4 ^E4 E4 E4 | ^E4 E4 E4 E4 | z12 B,,, B,,, B,,, B,,, | B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, B,,, | B,,,4 F4 z8 |]",
+        lh: "z4 [B,,D,_A,]4 z8 | z4 [B,,D,F,]4 z8 | [G,,B,,D,]8 [F,,B,,D,]8 | [F,,^A,,E,]8 [B,,D,F,]8 | z4 [B,,D,_A,]4 z8 | z4 [B,,D,F,]4 z8 | [G,,B,,D,]8 [F,,B,,D,]8 | [F,,^A,,E,]8 [B,,D,F,]8 | z4 [B,,D,_A,]4 z8 | z4 [B,,D,_A,]4 z8 | z4 [B,,D,_A,]12 | [D,_A,B,]16 | z16 | z16 | z4 [B,,D,F,]4 z8 |]",
+      },
+    ],
+  },
+  {
+    id: "mozart",
+    title: "Маленькая ночная серенада",
+    artist: "В. А. Моцарт · Eine kleine Nachtmusik",
+    cat: "classic",
+    parts: [
+      {
+        name: "Начало",
+        M: "4/4",
+        L: "1/16",
+        K: "G",
+        rh: "G4 z2 D2 G4 z2 D2 | G2 D2 G2 B2 d4 z4 | c4 z2 A2 c4 z2 A2 | c2 A2 F2 A2 D4 z4 |]",
+        lh: "G,,4 z2 D,,2 G,,4 z2 D,,2 | G,,2 D,,2 G,,2 B,,2 D,4 z4 | C,4 z2 A,,2 C,4 z2 A,,2 | C,2 A,,2 F,,2 A,,2 D,,4 z4 |]",
+      },
+      {
+        name: "Продолжение",
+        M: "4/4",
+        L: "1/16",
+        K: "G",
+        rh: "g2 z2 g6 b2 a z g z | (3g a g f2 f6 a2 c' z f z | a2 g2 g6 b2 a z g z | (3g a g f2 f6 a z c' z f z | g z g z g f e f g z g z b a g a | b z b z d' c' b c' d'4 z4 | d8 e8 | d c- c z c2 z2 c B- B z B2 z2 | B A- A z A2 z2 G2 F2 E2 F2 | G2 z2 A2 z2 B4 z4 | d8 e8 | d2 c2 c2 c2 c2 B2 B2 B2 |]",
+        lh: "[G,,B,,D,]16 | [G,,C,F,]16 | [G,,B,,D,]16 | [G,,C,F,]16 | [G,,B,,D,]4 [A,,C,D,]4 [B,,D,G,]4 [F,,C,D,]4 | [G,,B,,D,]4 [A,,D,F,]4 [B,,D,G,]4 z4 | z16 | [D,F,C]8 [E,,G,,B,,]8 | [C,E,A,]8 [D,F,C]8 | [B,,D,G,]4 [D,F,A,]4 [G,,B,,D,]4 z4 | z16 | [D,F,C]8 [E,,G,,B,,]8 |]",
+      },
+    ],
+  },
+  {
+    id: "waltz2",
+    title: "Вальс № 2",
+    artist: "Д. Шостакович",
+    cat: "classic",
+    parts: [
+      {
+        name: "Тема",
+        M: "3/4",
+        L: "1/16",
+        K: "Cm",
+        rh: "G12 | E8 D4 | C12- | C4 C4 D4 | E4 C4 E4 | G8 A4 | G12 | F12 | F12 | D8 C4 | =B,12- | =B,4 G,4 _C4 | D4 =B,4 D4 | F4 G4 A4 | ^F12 | G12 | e12 | d8 c4 | B8 A4 | F12 | d12 | c8 B4 | B12- | B4 e z z2 f z z2 | g z z2 g2 f2 g2 a2 | f z z2 f2 e2 f2 g2 | e z z2 z4 g z z2 | z4 e z z2 f z z2 | g z z2 g2 f2 g2 a2 | f z z2 f2 e2 f2 g2 | e z z2 z4 g z z2 | z4 c' z z2 d' z z2 | e' z z2 e'2 d'2 e'2 f'2 | d' z z2 d'2 c'2 d'2 e'2 | c' z z2 z6 z2 |]",
+        lh: "C,4 [E,G,]4 [E,G,]4 | G,,4 [C,E,]4 [C,E,]4 | C,4 [E,G,]4 [E,G,]4 | G,,4 [C,E,]4 [C,E,]4 | C,4 [E,G,]4 [E,G,]4 | G,,4 [C,E,]4 [C,E,]4 | D,4 [F,C]4 [F,C]4 | G,,4 [B,,F,]4 [B,,F,]4 | D,4 [F,C]4 [F,C]4 | G,,4 [B,,F,]4 [B,,F,]4 | D,4 [F,G,]4 [F,G,]4 | G,,4 [=B,,F,]4 [B,,F,]4 | D,4 [F,G,]4 [F,G,]4 | G,,4 [=B,,F,]4 [B,,F,]4 | C,4 [E,_G,]4 [E,G,]4 | G,,4 [C,E,]4 [C,E,]4 | C,4 [E,G,]4 [E,G,]4 | G,,4 [C,E,]4 [C,E,]4 | F,,4 [A,,C,]4 [A,,C,]4 | F,,4 [A,,C,]4 [A,,C,]4 | B,,4 [D,A,]4 [D,A,]4 | B,,4 [D,A,]4 [D,A,]4 | E,4 [G,D]4 [G,D]4 | A,,4 [C,E,]4 [C,E,]4 | G,,4 [C,E,]4 [C,E,]4 | A,,4 [C,D,]4 [C,D,]4 | G,,4 [C,E,]4 [C,E,]4 | A,,4 [C,E,]4 [C,E,]4 | G,,4 [C,E,]4 [C,E,]4 | A,,4 [C,D,]4 [C,D,]4 | G,,4 [C,E,]4 [C,E,]4 | A,,4 [C,E,]4 [C,E,]4 | G,,4 [C,E,]4 [C,E,]4 | G,,4 [=B,,F,]4 [B,,F,]4 | C,4 [E,G,]4 [E,G,]4 |]",
+      },
+    ],
+  },
+  {
+    id: "sobachiy",
+    title: "Собачий вальс",
+    artist: "Народная мелодия",
+    cat: "classic",
+    M: "3/4",
+    L: "1/8",
+    K: "C",
+    chords: "low",
+    parts: [
+      {
+        name: "Тема",
+        rh: "|: _e ^c z2 [_B_g] \"^×2\"[_B_g] :| _e ^c z2 [_B_g]2 | z2 [_B_g]2 z2 | [_B_g]2 [_B_g]2 z2 |]",
+        lh: "|: z2 ^F,2 z2 :| z2 ^F,2 z2 | _E,2 z2 ^C,2 | z6 |]",
+      },
+      {
+        name: "Вариант ниже",
+        rh: "z2 [_B_g]2 z2 | [_B_g]2 z2 [_B_g]2 | [_B_g]2 z2 [_B_g]2 | z2 [_B_g]2 z2 | [_B_g]2 [_B_g]2 z2 |]",
+        lh: "^F,2 z2 _E,2 | z2 ^C,2 z2 | z2 ^C,2 z2 | _E,2 z2 ^F,2 | z6 |]",
+      },
+    ],
+  },
+  {
+    id: "wittgenstein",
+    title: "Wittgenstein",
+    artist: "Витгенштейн",
+    cat: "classic",
+    M: "4/4",
+    L: "1/8",
+    K: "G",
+    parts: [
+      {
+        name: "Часть 1",
+        rh: "z8 | C E A G A [EFc] [DGB]2 | z8 |",
+        lh: "A,,8 | A,,8 | z8 |",
+      },
+      {
+        name: "Часть 2",
+        rh: "z8 | E F c e [df]2 [eg]2 | _A2 B2 c2 _A2 | _A2 B2 c2 _A2 |]",
+        lh: "A,,8 | A,,8 | F,,8 | F,,8 |]",
+      },
+    ],
+  },
+  {
+    id: "hbd",
+    title: "Happy Birthday",
+    artist: "С днём рождения",
+    cat: "holiday",
+    M: "3/4",
+    L: "1/8",
+    K: "C",
+    parts: [
+      {
+        name: "Мелодия",
+        rh: "G3/2 G/ | A2 G2 c2 | B4 G3/2 G/ | A2 G2 d2 | c4 G3/2 G/ | g2 e2 c2 | B2 A2 f3/2 f/ | e2 c2 d2 | c6 |]",
+        lh: "z2 | [C,E,G,]6 | [G,,B,,F,]6 | [G,,B,,F,]6 | [C,E,G,]6 | [C,E,G,]6 | [F,,A,,C,]6 | [C,E,G,]4 [G,,B,,F,]2 | [C,E,G,]6 |]",
+      },
+    ],
+  },
+  {
+    id: "yolochka",
+    title: "Маленькой ёлочке холодно зимой",
+    artist: "М. Красев",
+    cat: "holiday",
+    M: "2/4",
+    L: "1/8",
+    K: "F",
+    parts: [
+      {
+        name: "Куплет",
+        rh: "c2 A A | c2 A A | c B A G | F4 | d2 f d | c2 A A | c B A G | F4 |]",
+        lh: "[F,,A,,C,]4 | [F,,A,,C,]4 | [C,E,B,]4 | [F,,A,,C,]4 | [B,,D,F,]4 | [F,,A,,C,]4 | [C,E,B,]4 | [F,,A,,C,]4 |]",
+      },
+    ],
+  },
+  {
+    id: "jingle",
+    title: "Jingle Bells",
+    artist: "Дж. Пьерпонт",
+    cat: "holiday",
+    parts: [
+      {
+        name: "Куплет",
+        M: "4/4",
+        L: "1/16",
+        K: "C",
+        rh: "G2 e2 d2 c2 G6 G G | G2 e2 d2 c2 A8 | A2 f2 e2 d2 B8 | g2 g2 f2 d2 e6 G2 | G2 e2 d2 c2 G6 G2 | G2 e2 d2 c2 A6 A2 | A2 f2 e2 d2 g2 g2 g4 | a2 g2 f2 d2 c4 g4 |]",
+        lh: "[C,E,G,]16 | [C,E,G,]8 [F,A,C]8 | [D,F,A,]8 [G,,B,,D,]8 | [G,,B,,D,]8 [C,E,G,]8 | [C,E,G,]16 | [C,E,G,]8 [F,A,C]8 | [F,A,C]8 [C,E,G,]8 | [G,,B,,D,]8 [C,E,G,]4 [G,,B,,D,]4 |]",
+      },
+      {
+        name: "Припев",
+        M: "4/4",
+        L: "1/16",
+        K: "C",
+        rh: "e2 e2 e4 e2 e2 e4 | e2 g2 c3 d e8 | f2 f2 f3 f f2 e2 e2 e e | e2 d2 d2 e2 d4 g4 | e2 e2 e4 e2 e2 e4 | e2 g2 c3 d e8 | f2 f2 f3 f f2 e2 e2 e e | g2 g2 f2 d2 c8 |]",
+        lh: "[C,E,G,]16 | [C,E,G,]16 | [F,A,C]8 [C,E,G,]8 | [D,^F,C]8 [G,,B,,=F,]8 | [C,E,G,]16 | [C,E,G,]16 | [F,A,C]8 [C,E,G,]8 | [G,,B,,F,]8 [C,E,G,]8 |]",
+      },
+    ],
+  },
+  {
+    id: "shchedryk",
+    title: "Щедрик",
+    artist: "М. Леонтович · Carol of the Bells",
+    cat: "holiday",
+    parts: [
+      {
+        name: "Начало",
+        M: "3/4",
+        L: "1/16",
+        K: "Gm",
+        rh: "B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 | B4 A2 B2 G4 |]",
+        lh: "z12 | z12 | z12 | z12 | [G,,B,,D,]12 | [F,,A,,C,]12 | [E,,G,,B,,]12 | [D,F,A,]12 | [E,,G,,B,,]12 | [D,F,B,]12 | [C,E,B,]12 | [G,,B,,D,]12 | [E,,B,,C,]12 | [G,,B,,D,]12 | [C,E,B,]12 | [G,,B,,D,]12 |]",
+      },
+    ],
+  },
+  {
+    id: "allwant",
+    title: "All I Want for Christmas Is You",
+    artist: "Mariah Carey",
+    cat: "holiday",
+    parts: [
+      {
+        name: "Куплет",
+        M: "4/4",
+        L: "1/16",
+        K: "G",
+        rh: "G4 B4 d4 f2 g2- | g2 f2- f2 e2- e2 d2 z4 | a4 g4 g2 f2- f2 g2- | g2 f2- f2 e2 d4 d2 c2- | c4 e4 g4 a2 b2- | b2 a2- a2 g2- g2 e2 z4 | c4 ^d2 g2- g4 a2 _b2- | _b2 a2- a2 ^e2- e2 _e2 z4 | a4 g2 g2- g4 f2 g2- | g2 f2- f2 e2- e2 d2 z4 | G4 B2 d2- d2 e2 f2 g2- | g2 f2- f2 e2 f e d2- d4 | z4 b2 b2 b4 a2 b2- | b2 a2- a2 g2- g2 e2 z4 | c4 ^d2 g2- g2 a2 g2 _b2- | _b2 a2- a2 =f2 _e4 z4 | z16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 |]",
+        lh: "[G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [C,E,G,]16 | [C,E,G,]16 | [_E,_B,C]16 | [_E,_B,C]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [G,,B,,D,]16 | [C,E,G,]16 | [C,E,G,]16 | [_E,_B,C]16 | [_E,_B,C]16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 |]",
+      },
+      {
+        name: "Перед припевом и припев",
+        M: "4/4",
+        L: "1/16",
+        K: "G",
+        rh: "G4 A4 F4 G2 E2- | E2 F2- F2 E2 _E2 z2 z4 | G4 A4 F4 G2 E2- | E2 F2- F2 E2 _E2 z2 z4 | D4 E4 G2 d2- d2 c2- | c2 d2 c4 z8 | B4 A E D2 G4 E4 | _E4 A6- A2 B4 | A2 G2- G6- G2- G2 B2 | G4 E2 z2 z8 | B8- B2 d2 B4 | B6 A2 z2 F2 G2 A2 | z16 | z16 | z16 | z16 |]",
+        lh: "[G,,B,,D,]16 | [G,,B,,D,]8 [B,,^D,A,]8 | [E,,G,,B,,]16 | [E,,G,,B,,]8 [_E,G,C]8 | [D,G,B,]16 | [E,,^G,,D,]16 | [A,,C,G,]16 | [D,F,C]16 | [G,,B,,D,]16 | [E,,G,,B,,]16 | [A,,C,E,]16 | [D,F,A,]16 | z16 | z16 | z16 | z16 |]",
+      },
+    ],
+  },
+  {
+    id: "hava",
+    title: "Hava Nagila",
+    artist: "Еврейская народная",
+    cat: "holiday",
+    parts: [
+      {
+        name: "Хава нагила",
+        M: "4/4",
+        L: "1/16",
+        K: "Dphr",
+        rh: "d4 d6 ^f2 e2 d2 | z2 ^f2 f6 a2 g2 f2 | z2 g2 g6 b2 a2 g2 | ^f4 e2 e2 d8 |]",
+        lh: "[D,^F,A,]16 | [D,^F,A,]16 | [G,B,D]16 | [D,^F,A,]16 |]",
+      },
+      {
+        name: "Хава неранена",
+        M: "4/4",
+        L: "1/16",
+        K: "Dphr",
+        rh: "^f2 f2- f2 e2 d2 d2 d4 | e2 e2- e2 d2 c2 c2 c4 | c4 e3 d c2 c2 g4 | ^f4 e2 e2 d8 |]",
+        lh: "[D,^F,A,]16 | [C,E,G,]16 | [C,E,G,]16 | [D,^F,A,]16 |]",
+      },
     ],
   },
 ];

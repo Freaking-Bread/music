@@ -124,15 +124,21 @@ export function autoBeam(src, M, L) {
   let pos = 0;
   let prevBeat = null;
   let pending = '';
+  let tuplet = 0;
+  let glue = false;
   for (const tk of tokenize(src)) {
     if (tk.t === 'bar') { out += ` ${tk.v}`; pos = 0; prevBeat = null; continue; }
     if (tk.t === 'ann' || tk.t === 'deco' || tk.t === 'grace') { pending += tk.v; continue; }
-    if (tk.t === 'tuplet' || tk.t === 'misc') { out += ` ${tk.v}`; prevBeat = null; continue; }
-    const dur = tk.t === 'rest' && tk.kind === 'Z' ? units || 0 : lenVal(tk.len);
+    if (tk.t === 'misc' && tk.v === '-') { out += '-'; continue; }
+    if (tk.t === 'tuplet') { out += ` ${tk.v}`; tuplet = tk.n; glue = true; prevBeat = null; continue; }
+    if (tk.t === 'misc') { out += ` ${tk.v}`; prevBeat = null; continue; }
+    let dur = tk.t === 'rest' && tk.kind === 'Z' ? units || 0 : lenVal(tk.len);
+    if (tuplet > 0) { dur *= 2 / 3; tuplet--; }
     const isNote = tk.t === 'note' || tk.t === 'chord';
     const short = isNote && dur * lv < 1 / 4 - 1e-9;
     const bi = Math.floor((pos + 1e-9) / beat);
-    out += (short && prevBeat === bi ? '' : ' ') + pending + tk.v;
+    out += (glue || (short && prevBeat === bi) ? '' : ' ') + pending + tk.v;
+    glue = false;
     pending = '';
     prevBeat = short ? bi : null;
     pos += dur;
@@ -144,17 +150,22 @@ export function autoBeam(src, M, L) {
 // mode: 'all' — все ноты аккорда, 'low' — только нижняя, 'top' — только верхняя.
 export function labelRows(src, mode = 'all') {
   const items = [];
+  let tied = false; // нота, к которой ведёт лига, не подписывается — это продолжение предыдущей
   for (const tk of tokenize(src)) {
+    if (tk.t === 'misc' && tk.v === '-') { tied = true; continue; }
+    if (tk.t === 'note' || tk.t === 'chord') {
+      if (tied) { items.push([]); tied = false; continue; }
+    }
     if (tk.t === 'note') items.push([SOLF[tk.letter.toUpperCase()]]);
     else if (tk.t === 'chord') {
       let labs = tk.notes.slice().sort((a, b) => pitch(b) - pitch(a)).map((n) => SOLF[n.letter.toUpperCase()]);
       if (mode === 'low') labs = [labs[labs.length - 1]];
       if (mode === 'top') labs = [labs[0]];
       items.push(labs);
-    }
+    } else if (tk.t === 'rest') tied = false;
   }
-  if (!items.length) return [];
-  const depth = Math.max(...items.map((x) => x.length));
+  if (!items.some((x) => x.length)) return [];
+  const depth = Math.max(1, ...items.map((x) => x.length));
   const rows = [];
   for (let r = 0; r < depth; r++) rows.push(items.map((x) => x[r] || '*').join(' '));
   return rows;
